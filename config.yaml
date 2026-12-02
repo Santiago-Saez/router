@@ -1,0 +1,40 @@
+# Router por dificultad: barato por defecto, grande cuando hace falta.
+
+models:
+  cheap:
+    id: "cheap-mini"               # p.ej. gpt-4.1-mini / claude-haiku
+    input_price_per_1m_usd: 0.40
+    output_price_per_1m_usd: 1.60
+    # Capacidad simulada (prob. acierto por dificultad). Recalibra con datos reales.
+    p_correct: { easy: 0.92, medium: 0.55, hard: 0.28 }
+    avg_output_tokens: { easy: 180, medium: 320, hard: 450 }
+  large:
+    id: "large-pro"                # p.ej. gpt-4.5 / claude-opus
+    input_price_per_1m_usd: 5.00
+    output_price_per_1m_usd: 15.00
+    p_correct: { easy: 0.97, medium: 0.88, hard: 0.78 }
+    avg_output_tokens: { easy: 200, medium: 380, hard: 550 }
+
+routing:
+  easy_threshold: 0.35   # score < easy -> cheap directo, sin gate
+  hard_threshold: 0.65    # score > hard -> large directo
+  quality_threshold: 0.60 # zona media: cheap primero, escalar si quality < umbral
+  max_escalations: 1
+
+classifier:
+  heuristic_weight: 0.5
+  model_weight: 0.5
+  model_path: "artifacts/clf.joblib"  # TF-IDF + LogReg entrenado por scripts/train_classifier.py
+
+quality:
+  refusal_phrases: ["no puedo", "como modelo", "lo siento, no", "i'm sorry", "as an ai"]
+  min_chars: 40
+  max_chars: 8000
+
+logging:
+  jsonl_path: "artifacts/requests.jsonl"
+  dashboard_path: "artifacts/dashboard.html"
+
+eval:
+  dataset_path: "data/eval_200.jsonl"
+  seed: 42

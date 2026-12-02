@@ -1,0 +1,12 @@
+Metadata-Version: 2.4
+Name: difficulty-router
+Version: 0.1.0
+Summary: Router que elige modelo segun dificultad con escalado y control de coste
+Requires-Python: >=3.10
+Requires-Dist: pyyaml
+Requires-Dist: scikit-learn
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: joblib
+Provides-Extra: openai
+Requires-Dist: openai; extra == "openai"

@@ -1,0 +1,16 @@
+[project]
+name = "difficulty-router"
+version = "0.1.0"
+description = "Router que elige modelo segun dificultad con escalado y control de coste"
+requires-python = ">=3.10"
+dependencies = ["pyyaml", "scikit-learn", "numpy", "pandas", "joblib"]
+
+[project.optional-dependencies]
+openai = ["openai"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

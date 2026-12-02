@@ -1,0 +1,8 @@
+pyyaml
+scikit-learn
+numpy
+pandas
+joblib
+
+[openai]
+openai

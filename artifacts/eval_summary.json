@@ -1,0 +1,40 @@
+{
+  "n": 200,
+  "cost_router_usd": 0.4306,
+  "cost_all_large_usd": 1.2292,
+  "cost_all_cheap_usd": 0.1094,
+  "ahorro_vs_all_large_pct": 65.0,
+  "ahorro_usd": 0.7985,
+  "acc_router": 0.74,
+  "acc_all_large": 0.895,
+  "acc_all_cheap": 0.525,
+  "perdida_calidad_pp_vs_large": 15.5,
+  "n_escalated": 57,
+  "accuracy_por_dificultad": {
+    "hard": {
+      "n": 68,
+      "router_ok": 36,
+      "large_ok": 57,
+      "router_acc": 0.529,
+      "large_acc": 0.838
+    },
+    "easy": {
+      "n": 45,
+      "router_ok": 45,
+      "large_ok": 45,
+      "router_acc": 1.0,
+      "large_acc": 1.0
+    },
+    "medium": {
+      "n": 87,
+      "router_ok": 67,
+      "large_ok": 77,
+      "router_acc": 0.77,
+      "large_acc": 0.885
+    }
+  },
+  "reparto_final": {
+    "cheap": 143,
+    "large": 57
+  }
+}
